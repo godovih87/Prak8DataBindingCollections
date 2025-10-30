@@ -1,0 +1,82 @@
+﻿<Page x:Class="Prak8Godovih.Pages.AppointmentPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:Prak8Godovih.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="550" d:DesignWidth="800"
+      Title="AppointmentPage"
+      Background="{DynamicResource WindowBackground}">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <GroupBox Grid.Row="0" Grid.ColumnSpan="2" Header="Информация о пациенте" Style="{StaticResource DefaultGroupBox}">
+            <StackPanel Style="{StaticResource InfoStackPanel}">
+                <TextBlock Text="{Binding CurrentPatient.LastName}" Style="{StaticResource BoldTextBlock}"/>
+                <TextBlock Text="{Binding CurrentPatient.Name}" Style="{StaticResource RegularTextBlock}"/>
+                <TextBlock Text="{Binding CurrentPatient.MiddleName}" Style="{StaticResource RegularTextBlock}"/>
+                <TextBlock Text="-" Style="{StaticResource RegularTextBlock}"/>
+                <TextBlock Text="Телефон:" Style="{StaticResource RegularTextBlock}"/>
+                <TextBlock Text="{Binding CurrentPatient.PhoneNumber}" Style="{StaticResource RegularTextBlock}"/>
+                <TextBlock Text="Дата рождения:" Style="{StaticResource RegularTextBlock}"/>
+                <TextBlock Text="{Binding CurrentPatient.Birthday}" Style="{StaticResource RegularTextBlock}"/>
+            </StackPanel>
+        </GroupBox>
+
+        <GroupBox Grid.Row="1" Grid.Column="0" Header="Новый прием" Style="{StaticResource DefaultGroupBox}">
+            <StackPanel>
+                <Label Content="Дата приема (дд.мм.гггг)" Foreground="{DynamicResource TextForeground}"/>
+                <TextBox Text="{Binding NewAppointment.Date, Mode=TwoWay}" Style="{StaticResource DateTextBox}"/>
+
+                <Label Content="Диагноз" Foreground="{DynamicResource TextForeground}"/>
+                <TextBox Text="{Binding NewAppointment.Diagnosis, Mode=TwoWay}" Style="{StaticResource DiagnosisTextBox}"/>
+
+                <Label Content="Рекомендации" Foreground="{DynamicResource TextForeground}"/>
+                <TextBox Text="{Binding NewAppointment.Recommendations, Mode=TwoWay}" Style="{StaticResource RecommendationsTextBox}"/>
+
+                <Button Content="Сохранить прием" Click="SaveAppointment_Click"/>
+            </StackPanel>
+        </GroupBox>
+
+        <GroupBox Grid.Row="1" Grid.Column="1" Header="История приемов" Style="{StaticResource DefaultGroupBox}">
+            <StackPanel>
+                <ListView x:Name="AppointmentsListView" 
+                          ItemsSource="{Binding CurrentPatient.AppointmentStories}" 
+                          SelectedItem="{Binding SelectedAppointment}"
+                          Style="{StaticResource PatientListView}">
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource Border}">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Date}" Style="{StaticResource BoldTextBlock}"/>
+                                    <TextBlock Text="{Binding Diagnosis}" Foreground="{DynamicResource TextForeground}"/>
+                                    <TextBlock Text="{Binding Recommendations}"/>
+                                    <TextBlock Text="{Binding DoctorId, StringFormat='Доктор: {0}'}" />
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+
+                <Button Content="🗑️ Удалить выбранный прием" 
+                        Style="{StaticResource DeleteButtonStyle}"
+                        Click="DeleteSelectedAppointment_Click"/>
+            </StackPanel>
+        </GroupBox>
+
+        <StackPanel Grid.Row="2" Grid.ColumnSpan="2" Style="{StaticResource CenterStackPanel}">
+            <Button Content="Изменить информацию о пациенте" Click="EditPatient_Click"/>
+            <Button Content="Назад" Click="BackButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Page>

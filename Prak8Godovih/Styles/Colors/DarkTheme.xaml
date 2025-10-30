@@ -1,0 +1,20 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <SolidColorBrush x:Key="WindowBackground" Color="#2D2D30"/>
+    <SolidColorBrush x:Key="TextForeground" Color="#696969"/>
+    <SolidColorBrush x:Key="ButtonBackground" Color="#286CB8"/>
+    <SolidColorBrush x:Key="ButtonHover" Color="#378CE0"/>
+    <SolidColorBrush x:Key="ButtonPressed" Color="#1E4E91"/>
+    <SolidColorBrush x:Key="ButtonForeground" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="ButtonBorder" Color="#2DBAE6"/>
+
+    <SolidColorBrush x:Key="AddButtonBackground" Color="#498205"/>
+    <SolidColorBrush x:Key="AddButtonHover" Color="#5A9B12"/>
+    <SolidColorBrush x:Key="AddButtonPressed" Color="#3A6A04"/>
+
+    <SolidColorBrush x:Key="DeleteButtonBackground" Color="#DA3B01"/>
+    <SolidColorBrush x:Key="DeleteButtonHover" Color="#F04C23"/>
+    <SolidColorBrush x:Key="DeleteButtonPressed" Color="#C43501"/>
+
+</ResourceDictionary>

@@ -1,0 +1,22 @@
+{
+  "Id": 1,
+  "Name": "Николай",
+  "LastName": "Безбородов",
+  "MiddleName": ".",
+  "Birthday": "01.01.1952",
+  "PhoneNumber": "+79000494663",
+  "AppointmentStories": [
+    {
+      "Date": "30.10.2025",
+      "DoctorId": 1,
+      "Diagnosis": "11",
+      "Recommendations": "1"
+    },
+    {
+      "Date": "30.10.2025",
+      "DoctorId": 1,
+      "Diagnosis": "11",
+      "Recommendations": "11"
+    }
+  ]
+}
